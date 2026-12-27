@@ -52,9 +52,7 @@ The second formula is the **Fourier inversion formula**.
 
 ### Key point
 
-If the characteristic function of $X_t$ is absolutely integrable, the distribution of $X_t$ has a continuous bounded density that can be recovered from $\Phi_t$ by Fourier inversion.
-
-The Lévy-process structure is not needed for these formulas at a single fixed time $t$. It becomes important when studying the evolution of $\Phi_t$ in $t$, which leads to the characteristic exponent and the Lévy–Khintchine representation.
+If the characteristic function of $X_t$ is absolutely integrable, the distribution of $X_t$ has a continuous bounded density that can be recovered from $\Phi_t$ by Fourier inversion. so, given absolutely integrable charachterstic function of some random variable, we can find its pdf.
 
 ---
 
@@ -170,7 +168,7 @@ In the Kou model, the jump sizes $Y_i$ have an asymmetric double-exponential den
 
 $$
 p_Y(x)
-= (1-p)\Lambda_- e^{\Lambda_- x}\mathbf{1}_{\{x<0\}} + p\Lambda_+ e^{-\Lambda_+ x}\mathbf{1}_{\{x>0\}}.
+= (1-p)\Lambda_- e^{\Lambda_- x}\mathbf{1}_{\lbrace x<0\rbrace} + p\Lambda_+ e^{-\Lambda_+ x}\mathbf{1}_{\lbrace x>0\rbrace}.
 $$
 
 Parameters:
