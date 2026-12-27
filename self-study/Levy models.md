@@ -21,7 +21,7 @@
 For a stochastic process $(X_t)_{t\ge 0}$ and a fixed time $t$, the **characteristic function** of $X_t$ is
 
 $$
-\Phi_t(\xi) \equiv \mathbb{E}\!\left[e^{i\xi X_t}\right], \qquad \xi\in\mathbb{R}.
+\Phi_t(\xi) \equiv \mathbb{E}\left[e^{i\xi X_t}\right], \qquad \xi\in\mathbb{R}.
 $$
 
 Basic properties:
@@ -35,17 +35,17 @@ $$
 Assume the characteristic function is absolutely integrable:
 
 $$
-\Phi_t \in L^1(\mathbb{R}), \qquad \text{i.e.} \qquad \int_{\mathbb{R}} |\Phi_t(\xi)|\,d\xi < \infty.
+\Phi_t \in L^1(\mathbb{R}), \qquad \text{i.e.} \qquad \int_{\mathbb{R}} |\Phi_t(\xi)| d\xi < \infty.
 $$
 
-Then the law $P_t$ of $X_t$ has a **continuous bounded probability density** $p_t(x)$ with respect to Lebesgue measure, and
+Then the distriution $P_t$ of $X_t$ has a **continuous bounded probability density** $p_t(x)$ with respect to Lebesgue measure, and
 
 $$
-\Phi_t(\xi) = \int_{\mathbb{R}} e^{i\xi x} p_t(x)\,dx,
+\Phi_t(\xi) = \int_{\mathbb{R}} e^{i\xi x} p_t(x)dx,
 $$
 
 $$
-p_t(x) = \frac{1}{2\pi}\int_{\mathbb{R}} e^{-i\xi x}\Phi_t(\xi)\,d\xi.
+p_t(x) = \frac{1}{2\pi}\int_{\mathbb{R}} e^{-i\xi x}\Phi_t(\xi) d\xi.
 $$
 
 The second formula is the **Fourier inversion formula**.
@@ -90,36 +90,20 @@ The characteristic exponent has the representation
 
 $$
 \psi(\xi)
-=
-\frac{\sigma^2}{2}\xi^2
--i\mu\xi
-+
-\int_{\mathbb{R}\setminus\{0\}}
-\left(
-1-e^{i\xi x}
-+i\xi x\,\mathbf{1}_{\{|x|\le 1\}}
-\right)\Pi(dx),
+= \frac{\sigma^2}{2}\xi^2 -i\mu\xi + \int_{\mathbb{R}\setminus\{0\}}
+\left( 1-e^{i\xi x} + i\xi x \mathbf{1}_{\{|x|\le 1\}} \right)\Pi(dx),
 $$
 
 where:
 
 - $\sigma^2 \ge 0$ is the variance parameter of the Gaussian/Brownian component;
 - $\mu \in \mathbb{R}$ is a drift parameter;
-- $\Pi(dx)$, also written $F(dx)$, is the **Lévy measure**, satisfying
+- $\Pi(dx)$ is the **Lévy measure**, satisfying
 
 $$
-\int_{\mathbb{R}\setminus\{0\}}
-\min\{1,x^2\}\,\Pi(dx) < \infty.
+\int_{\mathbb{R}\setminus\lbrace 0 \rbrace} \min \lbrace 1, x^2 \rbrace \Pi(dx) < \infty.
 $$
 
-### 2.3 Meaning of the terms
-
-| Term | Meaning |
-|---|---|
-| $\dfrac{\sigma^2}{2}\xi^2$ | Gaussian part; produces the Brownian factor $e^{-t\sigma^2\xi^2/2}$ |
-| $-i\mu\xi$ | Deterministic drift; produces the factor $e^{it\mu\xi}$ in $\Phi_t$ |
-| Integral term | Jump part; $\Pi(dx)$ is the intensity of jumps of size $dx$ |
-| $i\xi x\,\mathbf{1}_{\{|x|\le1\}}$ | Compensation term removing divergence caused by infinitely many small jumps |
 
 **Compensation convention.** Changing the cutoff $|x|\le1$ changes the drift parameter $\mu$. The compensation term is a convention, not a physical feature.
 
@@ -135,14 +119,7 @@ The characteristic function at time $t$ is
 
 $$
 \Phi_t(\xi)
-=
-\exp\!\left[
--t\left(
-\frac{\sigma^2}{2}\xi^2 - i\mu\xi
-+\int_{\mathbb{R}\setminus\{0\}}
-\left(1-e^{i\xi x}+i\xi x\mathbf{1}_{\{|x|\le1\}}\right)\Pi(dx)
-\right)
-\right].
+= \exp\left[ -t\left( \frac{\sigma^2}{2}\xi^2 - i\mu\xi + \int_{\mathbb{R}\setminus\{0\}} \left(1-e^{i\xi x}+i\xi x\mathbf{1}_{\{|x|\le1\}}\right)\Pi(dx)  \right) \right].
 $$
 
 This specifies how $\Phi_t$ evolves in $t$ and characterizes all possible Lévy processes.
@@ -174,24 +151,15 @@ Its characteristic exponent is
 
 $$
 \psi(\xi)
-=
-\frac{\sigma^2}{2}\xi^2 - i\gamma_0\xi
-+\lambda\left(1-\mathbb{E}[e^{i\xi Y}]\right),
+= \frac{\sigma^2}{2}\xi^2 - i\gamma_0\xi +\lambda\left(1-\mathbb{E}[e^{i\xi Y}]\right),
 $$
 
 and
 
 $$
 \Phi_t(\xi)
-=
-e^{-t\psi(\xi)}
-=
-\exp\!\left[
-t\left(
-i\gamma_0\xi-\frac{\sigma^2}{2}\xi^2
-+\lambda(\mathbb{E}[e^{i\xi Y}]-1)
-\right)
-\right].
+= e^{-t\psi(\xi)} 
+= \exp\left[ t\left( i\gamma_0\xi-\frac{\sigma^2}{2}\xi^2 +\lambda(\mathbb{E}[e^{i\xi Y}]-1) \right) \right].
 $$
 
 Here the Lévy measure is $\Pi(dx)=\lambda\,P_Y(dx)$, so $\Pi(\mathbb{R})=\lambda<\infty$.
@@ -202,10 +170,7 @@ In the Kou model, the jump sizes $Y_i$ have an asymmetric double-exponential den
 
 $$
 p_Y(x)
-=
-(1-p)\Lambda_- e^{\Lambda_- x}\mathbf{1}_{\{x<0\}}
-+
-p\Lambda_+ e^{-\Lambda_+ x}\mathbf{1}_{\{x>0\}}.
+= (1-p)\Lambda_- e^{\Lambda_- x}\mathbf{1}_{\{x<0\}} + p\Lambda_+ e^{-\Lambda_+ x}\mathbf{1}_{\{x>0\}}.
 $$
 
 Parameters:
@@ -226,36 +191,26 @@ so $c_-+c_+=\lambda$. The Lévy measure has density
 
 $$
 \Pi(dx)
-=
-c_-\Lambda_- e^{\Lambda_- x}\mathbf{1}_{\{x<0\}}\,dx
-+
-c_+\Lambda_+ e^{-\Lambda_+ x}\mathbf{1}_{\{x>0\}}\,dx.
+= c_-\Lambda_- e^{\Lambda_- x}\mathbf{1}_{\{x<0\}} dx + c_+\Lambda_+ e^{-\Lambda_+ x}\mathbf{1}_{\{x>0\}} dx.
 $$
 
 Substituting into
 
 $$
-\psi(\xi) = \frac{\sigma^2}{2}\xi^2 - i\gamma_0\xi
-+\int_{\mathbb{R}}(1-e^{i\xi x})\,\Pi(dx)
+\psi(\xi) = \frac{\sigma^2}{2}\xi^2 - i\gamma_0\xi +\int_{\mathbb{R}}(1-e^{i\xi x})\Pi(dx)
 $$
 
 gives
 
 $$
 \psi(\xi)
-=
-\frac{\sigma^2}{2}\xi^2
--i\gamma_0\xi
-+\frac{i c_-\xi}{\Lambda_- + i\xi}
-+\frac{i c_+\xi}{-\Lambda_+ + i\xi}.
+= \frac{\sigma^2}{2}\xi^2 -i\gamma_0\xi +\frac{i c_-\xi}{\Lambda_- + i\xi} +\frac{i c_+\xi}{-\Lambda_+ + i\xi}.
 $$
 
 Equivalently, the last term can be written as
 
 $$
-\frac{i c_+\xi}{-\Lambda_+ + i\xi}
-=
--\frac{i c_+\xi}{\Lambda_+ - i\xi}.
+\frac{i c_+\xi}{-\Lambda_+ + i\xi} = -\frac{i c_+\xi}{\Lambda_+ - i\xi}.
 $$
 
 Therefore
@@ -287,7 +242,7 @@ The discounted price process is a $Q$-martingale:
 $$
 e^{-rt}S_t
 =
-\mathbb{E}^Q\!\left[e^{-r\tau}S_\tau \mid \mathcal{F}_t\right],
+\mathbb{E}^Q\left[e^{-r\tau}S_\tau \mid \mathcal{F}_t\right],
 \qquad \tau>t,
 $$
 
@@ -311,18 +266,14 @@ Since $S_t=S_0e^{X_t}$,
 
 $$
 S_0
-=
-\mathbb{E}^Q[e^{-rt}S_0e^{X_t}]
-=
-S_0e^{-rt}\mathbb{E}^Q[e^{X_t}].
+= \mathbb{E}^Q[e^{-rt}S_0e^{X_t}]
+= S_0e^{-rt}\mathbb{E}^Q[e^{X_t}].
 $$
 
 Cancel $S_0>0$:
 
 $$
-1 = e^{-rt}\mathbb{E}^Q[e^{X_t}],
-\qquad\text{i.e.}\qquad
-\mathbb{E}^Q[e^{X_t}] = e^{rt}.
+1 = e^{-rt}\mathbb{E}^Q[e^{X_t}], \qquad\text{i.e.}\qquad \mathbb{E}^Q[e^{X_t}] = e^{rt}.
 $$
 
 Now use the characteristic function under $Q$:
@@ -341,10 +292,8 @@ Therefore
 
 $$
 \mathbb{E}^Q[e^{X_t}]
-=
-\Phi_t^Q(-i)
-=
-e^{-t\psi^Q(-i)}.
+= \Phi_t^Q(-i)
+= e^{-t\psi^Q(-i)}.
 $$
 
 **Remark.** This is an analytic continuation of the characteristic function from real $\xi$ to the complex point $-i$. It requires the exponential moment $\mathbb{E}^Q[e^{X_t}]$ to be finite.
@@ -352,11 +301,7 @@ $$
 Substituting:
 
 $$
-1
-=
-e^{-rt}e^{-t\psi^Q(-i)}
-=
-\exp\!\left[-t\bigl(r+\psi^Q(-i)\bigr)\right].
+1 = e^{-rt}e^{-t\psi^Q(-i)} = \exp \left[-t\bigl(r+\psi^Q(-i)\bigr)\right].
 $$
 
 This must hold for every $t>0$, hence
@@ -388,26 +333,20 @@ we have
 $$
 \psi(\xi)
 =
-\frac{\sigma^2}{2}\xi^2
--i\gamma_0\xi
-+\lambda\left(1-\mathbb{E}[e^{i\xi Y}]\right).
+\frac{\sigma^2}{2}\xi^2 -i\gamma_0\xi +\lambda\left(1-\mathbb{E}[e^{i\xi Y}]\right).
 $$
 
 Evaluating at $\xi=-i$:
 
 $$
 \psi(-i)
-=
--\frac{\sigma^2}{2}
--\gamma_0
-+\lambda\left(1-\mathbb{E}[e^Y]\right).
+= -\frac{\sigma^2}{2} -\gamma_0 +\lambda\left(1-\mathbb{E}[e^Y]\right).
 $$
 
 The EMM condition $r+\psi^Q(-i)=0$ becomes
 
 $$
-r-\frac{\sigma^2}{2}-\gamma_0^Q
-+\lambda^Q\left(1-\mathbb{E}^Q[e^Y]\right)=0,
+r-\frac{\sigma^2}{2}-\gamma_0^Q +\lambda^Q\left(1-\mathbb{E}^Q[e^Y]\right)=0,
 $$
 
 so
@@ -415,8 +354,7 @@ so
 $$
 \gamma_0^Q
 =
-r-\frac{\sigma^2}{2}
-+\lambda^Q\left(1-\mathbb{E}^Q[e^Y]\right).
+r-\frac{\sigma^2}{2} +\lambda^Q\left(1-\mathbb{E}^Q[e^Y]\right).
 $$
 
 This is the **risk-neutral drift**: the drift is adjusted so that the discounted exponential price is a martingale. The jump law under $Q$ can still differ from its law under $P$; that is the remaining jump-risk premium. This is why the EMM is usually not unique.
@@ -427,32 +365,21 @@ Using the Kou characteristic exponent,
 
 $$
 \psi(\xi)
-=
-\frac{\sigma^2}{2}\xi^2
--i\gamma_0\xi
-+\frac{ic_-\xi}{\Lambda_-+i\xi}
-+\frac{ic_+\xi}{-\Lambda_++i\xi},
+= \frac{\sigma^2}{2}\xi^2 -i\gamma_0\xi +\frac{ic_-\xi}{\Lambda_-+i\xi} +\frac{ic_+\xi}{-\Lambda_++i\xi},
 $$
 
 one obtains
 
 $$
 \psi(-i)
-=
--\frac{\sigma^2}{2}
--\gamma_0
-+\frac{c_-}{\Lambda_-+1}
--\frac{c_+}{\Lambda_+-1}.
+= -\frac{\sigma^2}{2} -\gamma_0 +\frac{c_-}{\Lambda_-+1} -\frac{c_+}{\Lambda_+-1}.
 $$
 
 Thus the EMM condition gives
 
 $$
 \gamma_0^Q
-=
-r-\frac{\sigma^2}{2}
-+\frac{c_-^Q}{\Lambda_-^Q+1}
--\frac{c_+^Q}{\Lambda_+^Q-1}.
+= r-\frac{\sigma^2}{2} +\frac{c_-^Q}{\Lambda_-^Q+1} -\frac{c_+^Q}{\Lambda_+^Q-1}.
 $$
 
 This also explains why $\Lambda_+>1$ appears in the Kou model: otherwise $\mathbb{E}[e^Y]$ and hence $\mathbb{E}[e^{X_t}]$ may be infinite, and the martingale condition cannot be imposed in this simple form.
@@ -571,9 +498,7 @@ is a $Q$-martingale:
 
 $$
 e^{-rs}S_s
-=
-\mathbb{E}^Q[e^{-rt}S_t\mid\mathcal{F}_s],
-\qquad s\le t.
+= \mathbb{E}^Q[e^{-rt}S_t\mid\mathcal{F}_s], \qquad s\le t.
 $$
 
 Equivalently,
@@ -705,7 +630,7 @@ The existence of an EMM allows calculation of the prices of European options $F(
 $$
 e^{-rt}F(S_t,t)
 =
-\mathbb{E}_t^Q\!\left[e^{-rT}G(S_T)\right],
+\mathbb{E}_t^Q\left[e^{-rT}G(S_T)\right],
 \qquad t<T,
 $$
 
@@ -725,7 +650,7 @@ This is the martingale property of the discounted option price under $Q$:
 $$
 e^{-rt}F(S_t,t)
 =
-\mathbb{E}^Q\!\left[e^{-rT}F(S_T,T)\mid\mathcal{F}_t\right].
+\mathbb{E}^Q\left[e^{-rT}F(S_T,T)\mid\mathcal{F}_t\right].
 $$
 
 At maturity the option price equals its payoff:
@@ -739,7 +664,7 @@ Therefore
 $$
 e^{-rt}F(S_t,t)
 =
-\mathbb{E}^Q\!\left[e^{-rT}G(S_T)\mid\mathcal{F}_t\right],
+\mathbb{E}^Q\left[e^{-rT}G(S_T)\mid\mathcal{F}_t\right],
 $$
 
 or equivalently
@@ -747,7 +672,7 @@ or equivalently
 $$
 F(S_t,t)
 =
-\mathbb{E}^Q\!\left[e^{-r(T-t)}G(S_T)\mid\mathcal{F}_t\right].
+\mathbb{E}^Q\left[e^{-r(T-t)}G(S_T)\mid\mathcal{F}_t\right].
 $$
 
 The option price today is the **discounted expected payoff under the risk-neutral measure $Q$**. This is the same idea as Black–Scholes pricing, but the distribution of $X_T$ is now a Lévy distribution rather than Brownian motion.
@@ -793,7 +718,7 @@ The risk-neutral pricing formula becomes
 $$
 f(x,t)
 =
-\mathbb{E}^Q\!\left[
+\mathbb{E}^Q\left[
 e^{-r(T-t)}g(X_T)\mid X_t=x
 \right].
 $$
@@ -820,11 +745,11 @@ For a Lévy process, the increment $X_T-X_t$:
 Therefore
 
 $$
-\mathbb{E}^Q\!\left[g(X_T)\mid X_t=x\right]
+\mathbb{E}^Q\left[g(X_T)\mid X_t=x\right]
 =
-\mathbb{E}^Q\!\left[g\bigl(x+(X_T-X_t)\bigr)\mid X_t=x\right]
+\mathbb{E}^Q\left[g\bigl(x+(X_T-X_t)\bigr)\mid X_t=x\right]
 =
-\mathbb{E}^Q\!\left[g(x+X_{T-t})\right].
+\mathbb{E}^Q\left[g(x+X_{T-t})\right].
 $$
 
 Here $X_{T-t}$ denotes an independent copy of the increment over a horizon of length $T-t$. Hence
@@ -832,7 +757,7 @@ Here $X_{T-t}$ denotes an independent copy of the increment over a horizon of le
 $$
 f(x,t)
 =
-E\!\left[e^{-r(T-t)}g(x+X_{T-t})\right].
+E\left[e^{-r(T-t)}g(x+X_{T-t})\right].
 $$
 
 The $Q$-superscript is implicit. This expectation is under the risk-neutral measure $Q$.
@@ -870,7 +795,7 @@ $$
 C(x,t)
 =
 e^{-r(T-t)}
-\mathbb{E}^Q\!\left[
+\mathbb{E}^Q\left[
 \max\{S_0e^{x+X_{T-t}}-K,0\}
 \right].
 $$
@@ -895,7 +820,7 @@ $$
 P(x,t)
 =
 e^{-r(T-t)}
-\mathbb{E}^Q\!\left[
+\mathbb{E}^Q\left[
 \max\{K-S_0e^{x+X_{T-t}},0\}
 \right].
 $$
@@ -963,7 +888,7 @@ So $X_t$ has **continuous paths**. Its increments are Gaussian:
 $$
 X_t-X_s
 \sim
-N\!\left(\left(r-\frac{\sigma^2}{2}\right)(t-s),\ \sigma^2(t-s)\right).
+N\left(\left(r-\frac{\sigma^2}{2}\right)(t-s),\ \sigma^2(t-s)\right).
 $$
 
 The characteristic exponent is
@@ -980,7 +905,7 @@ and the characteristic function is
 $$
 \Phi_t(\xi)
 =
-\exp\!\left[
+\exp\left[
 i\xi\left(r-\frac{\sigma^2}{2}\right)t
 -\frac{\sigma^2}{2}\xi^2t
 \right].
@@ -1054,7 +979,7 @@ Here $\Pi$ is the **Lévy measure**, describing the intensity of jumps of size $
 $$
 \log\frac{S_T}{S_0} = X_T
 \sim
-N\!\left(\left(r-\frac{\sigma^2}{2}\right)T,\ \sigma^2T\right).
+N \left(\left(r-\frac{\sigma^2}{2}\right)T,\ \sigma^2T\right).
 $$
 
 Log-returns are normal. The distribution is symmetric and has light tails. All moments are finite.
@@ -1101,7 +1026,7 @@ The general pricing formula is the same:
 $$
 F(S_t,t)
 =
-\mathbb{E}^Q\!\left[e^{-r(T-t)}G(S_T)\mid\mathcal{F}_t\right],
+\mathbb{E}^Q \left[e^{-r(T-t)}G(S_T)\mid\mathcal{F}_t\right],
 $$
 
 or, with $x=X_t$,
@@ -1109,7 +1034,7 @@ or, with $x=X_t$,
 $$
 f(x,t)
 =
-\mathbb{E}^Q\!\left[e^{-r(T-t)}g(x+X_{T-t})\right],
+\mathbb{E}^Q\left[e^{-r(T-t)}g(x+X_{T-t})\right],
 $$
 
 where
@@ -1124,7 +1049,7 @@ $$
 C(x,t)
 =
 e^{-r(T-t)}
-\mathbb{E}^Q\!\left[
+\mathbb{E}^Q\left[
 \max\{S_0e^{x+X_{T-t}}-K,0\}
 \right].
 $$
@@ -1314,7 +1239,7 @@ No arbitrage $\Longleftrightarrow$ existence of an EMM. Completeness $\Longleftr
 $$
 F(S_t,t)
 =
-\mathbb{E}^Q\!\left[e^{-r(T-t)}G(S_T)\mid\mathcal{F}_t\right].
+\mathbb{E}^Q\left[e^{-r(T-t)}G(S_T)\mid\mathcal{F}_t\right].
 $$
 
 In log coordinates with $x=X_t$:
@@ -1322,7 +1247,7 @@ In log coordinates with $x=X_t$:
 $$
 f(x,t)
 =
-E\!\left[e^{-r(T-t)}g(x+X_{T-t})\right].
+E\left[e^{-r(T-t)}g(x+X_{T-t})\right].
 $$
 
 ### Q12. Call and put payoffs in log coordinates?
