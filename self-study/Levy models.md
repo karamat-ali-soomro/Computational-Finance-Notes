@@ -189,7 +189,7 @@ so $c_-+c_+=\lambda$. The Lévy measure has density
 
 $$
 \Pi(dx)
-= c_-\Lambda_- e^{\Lambda_- x}\mathbf{1}_{\{x<0\}} dx + c_+\Lambda_+ e^{-\Lambda_+ x}\mathbf{1}_{\{x>0\}} dx.
+= c_-\Lambda_- e^{\Lambda_- x}\mathbf{1}_{\lbrace x<0\rbrace} dx + c_+\Lambda_+ e^{-\Lambda_+ x}\mathbf{1}_{\lbrace x>0\rbrace} dx.
 $$
 
 Substituting into
@@ -231,17 +231,15 @@ $$
 S_t = S_0 \exp(X_t),
 $$
 
-where $(X_t)_{t\ge 0}$ is a Lévy process under a chosen **equivalent martingale measure (EMM)** $Q$.
+where $(X_t)_{t\ge 0}$ is a Lévy process under a chosen **equivalent martingale measure (EMM)** say $Q$.
 
 ### 4.2 The martingale condition
 
-The discounted price process is a $Q$-martingale:
+The discounted price (asset) process is a $Q$-martingale:
 
 $$
 e^{-rt}S_t
-=
-\mathbb{E}^Q\left[e^{-r\tau}S_\tau \mid \mathcal{F}_t\right],
-\qquad \tau>t,
+= \mathbb{E}^Q\left[e^{-r\tau}S_\tau \mid \mathcal{F}_t\right], \qquad \tau>t,
 $$
 
 with integrability $\mathbb{E}^Q[e^{-r\tau}S_\tau]<\infty$.
@@ -330,8 +328,7 @@ we have
 
 $$
 \psi(\xi)
-=
-\frac{\sigma^2}{2}\xi^2 -i\gamma_0\xi +\lambda\left(1-\mathbb{E}[e^{i\xi Y}]\right).
+= \frac{\sigma^2}{2}\xi^2 -i\gamma_0\xi +\lambda\left(1-\mathbb{E}[e^{i\xi Y}]\right).
 $$
 
 Evaluating at $\xi=-i$:
@@ -351,8 +348,7 @@ so
 
 $$
 \gamma_0^Q
-=
-r-\frac{\sigma^2}{2} +\lambda^Q\left(1-\mathbb{E}^Q[e^Y]\right).
+= r-\frac{\sigma^2}{2} +\lambda^Q\left(1-\mathbb{E}^Q[e^Y]\right).
 $$
 
 This is the **risk-neutral drift**: the drift is adjusted so that the discounted exponential price is a martingale. The jump law under $Q$ can still differ from its law under $P$; that is the remaining jump-risk premium. This is why the EMM is usually not unique.
@@ -465,8 +461,7 @@ Conditionally, one uses a density process $Z_t$:
 
 $$
 \mathbb{E}^Q[X\mid\mathcal{F}_t]
-=
-\frac{\mathbb{E}^P[ZX\mid\mathcal{F}_t]}{Z_t}.
+= \frac{\mathbb{E}^P[ZX\mid\mathcal{F}_t]}{Z_t}.
 $$
 
 In Brownian models, **Girsanov's theorem** changes the drift of Brownian motion. In jump models, changing measure also changes jump intensities and jump-size distributions.
@@ -545,8 +540,7 @@ $$
 \mathbb{E}^Q[e^{X_t}]
 =
 \Phi_t^Q(-i)
-=
-e^{-t\psi^Q(-i)}.
+= e^{-t\psi^Q(-i)}.
 $$
 
 Therefore
@@ -714,11 +708,7 @@ because $S_T=S_0e^{X_T}$.
 The risk-neutral pricing formula becomes
 
 $$
-f(x,t)
-=
-\mathbb{E}^Q\left[
-e^{-r(T-t)}g(X_T)\mid X_t=x
-\right].
+f(x,t) = \mathbb{E}^Q\left[ e^{-r(T-t)}g(X_T)\mid X_t=x \right].
 $$
 
 ### 6.3 Using independent and stationary increments
@@ -744,18 +734,15 @@ Therefore
 
 $$
 \mathbb{E}^Q\left[g(X_T)\mid X_t=x\right]
-=
-\mathbb{E}^Q\left[g\bigl(x+(X_T-X_t)\bigr)\mid X_t=x\right]
-=
-\mathbb{E}^Q\left[g(x+X_{T-t})\right].
+= \mathbb{E}^Q\left[g\bigl(x+(X_T-X_t)\bigr)\mid X_t=x\right]
+= \mathbb{E}^Q\left[g(x+X_{T-t})\right].
 $$
 
 Here $X_{T-t}$ denotes an independent copy of the increment over a horizon of length $T-t$. Hence
 
 $$
 f(x,t)
-=
-E\left[e^{-r(T-t)}g(x+X_{T-t})\right].
+= E\left[e^{-r(T-t)}g(x+X_{T-t})\right].
 $$
 
 The $Q$-superscript is implicit. This expectation is under the risk-neutral measure $Q$.
@@ -791,8 +778,7 @@ The call price at time $t$, with $X_t=x$, is
 
 $$
 C(x,t)
-=
-e^{-r(T-t)}
+= e^{-r(T-t)}
 \mathbb{E}^Q\left[
 \max\{S_0e^{x+X_{T-t}}-K,0\}
 \right].
@@ -816,8 +802,7 @@ The put price is
 
 $$
 P(x,t)
-=
-e^{-r(T-t)}
+= e^{-r(T-t)}
 \mathbb{E}^Q\left[
 \max\{K-S_0e^{x+X_{T-t}},0\}
 \right].
@@ -839,16 +824,14 @@ The EMM $Q$ is the measure under which discounted prices are martingales:
 
 $$
 e^{-rt}S_t
-=
-\mathbb{E}^Q[e^{-rT}S_T\mid\mathcal{F}_t].
+= \mathbb{E}^Q[e^{-rT}S_T\mid\mathcal{F}_t].
 $$
 
 The same principle applies to the option price:
 
 $$
 e^{-rt}F(S_t,t)
-=
-\mathbb{E}^Q[e^{-rT}G(S_T)\mid\mathcal{F}_t].
+= \mathbb{E}^Q[e^{-rT}G(S_T)\mid\mathcal{F}_t].
 $$
 
 That is why the existence of an EMM allows pricing European options as discounted expectations.
@@ -893,8 +876,7 @@ The characteristic exponent is
 
 $$
 \psi(\xi)
-=
-\frac{\sigma^2}{2}\xi^2
+= \frac{\sigma^2}{2}\xi^2
 -i\left(r-\frac{\sigma^2}{2}\right)\xi,
 $$
 
@@ -902,8 +884,7 @@ and the characteristic function is
 
 $$
 \Phi_t(\xi)
-=
-\exp\left[
+= \exp\left[
 i\xi\left(r-\frac{\sigma^2}{2}\right)t
 -\frac{\sigma^2}{2}\xi^2t
 \right].
@@ -929,8 +910,7 @@ where $X_t$ is a Lévy process under $Q$. Its characteristic exponent is
 
 $$
 \psi(\xi)
-=
-\frac{\sigma^2}{2}\xi^2
+= \frac{\sigma^2}{2}\xi^2
 -i\mu\xi
 +
 \int_{\mathbb{R}\setminus\{0\}}
@@ -1001,10 +981,8 @@ Because $X_T$ is Gaussian, the risk-neutral expectation can be computed explicit
 
 $$
 C(S_0,0)
-=
-e^{-rT}\mathbb{E}^Q[(S_0e^{X_T}-K)^+]
-=
-S_0\Phi(d_1)-Ke^{-rT}\Phi(d_2),
+= e^{-rT}\mathbb{E}^Q[(S_0e^{X_T}-K)^+]
+= S_0\Phi(d_1)-Ke^{-rT}\Phi(d_2),
 $$
 
 where
@@ -1023,16 +1001,14 @@ The general pricing formula is the same:
 
 $$
 F(S_t,t)
-=
-\mathbb{E}^Q \left[e^{-r(T-t)}G(S_T)\mid\mathcal{F}_t\right],
+= \mathbb{E}^Q \left[e^{-r(T-t)}G(S_T)\mid\mathcal{F}_t\right],
 $$
 
 or, with $x=X_t$,
 
 $$
 f(x,t)
-=
-\mathbb{E}^Q\left[e^{-r(T-t)}g(x+X_{T-t})\right],
+= \mathbb{E}^Q\left[e^{-r(T-t)}g(x+X_{T-t})\right],
 $$
 
 where
@@ -1045,8 +1021,7 @@ For a call:
 
 $$
 C(x,t)
-=
-e^{-r(T-t)}
+= e^{-r(T-t)}
 \mathbb{E}^Q\left[
 \max\{S_0e^{x+X_{T-t}}-K,0\}
 \right].
@@ -1094,8 +1069,7 @@ where $\mathcal{L}$ contains both a differential part and an integral over jump 
 
 $$
 \mathcal{L}F
-=
-\text{(drift/diffusion terms)}
+= \text{(drift/diffusion terms)}
 +
 \int_{\mathbb{R}\setminus\{0\}}
 \bigl(
@@ -1182,8 +1156,7 @@ with $\psi$ continuous and $\psi(0)=0$. The function $\psi$ is the characteristi
 
 $$
 \psi(\xi)
-=
-\frac{\sigma^2}{2}\xi^2
+= \frac{\sigma^2}{2}\xi^2
 -i\mu\xi
 +
 \int_{\mathbb{R}\setminus\{0\}}
@@ -1236,16 +1209,14 @@ No arbitrage $\Longleftrightarrow$ existence of an EMM. Completeness $\Longleftr
 
 $$
 F(S_t,t)
-=
-\mathbb{E}^Q\left[e^{-r(T-t)}G(S_T)\mid\mathcal{F}_t\right].
+= \mathbb{E}^Q\left[e^{-r(T-t)}G(S_T)\mid\mathcal{F}_t\right].
 $$
 
 In log coordinates with $x=X_t$:
 
 $$
 f(x,t)
-=
-E\left[e^{-r(T-t)}g(x+X_{T-t})\right].
+= E\left[e^{-r(T-t)}g(x+X_{T-t})\right].
 $$
 
 ### Q12. Call and put payoffs in log coordinates?
