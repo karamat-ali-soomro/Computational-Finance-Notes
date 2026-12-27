@@ -538,8 +538,7 @@ Since $\Phi_t^Q(\xi)=e^{-t\psi^Q(\xi)}$, setting $\xi=-i$ gives
 
 $$
 \mathbb{E}^Q[e^{X_t}]
-=
-\Phi_t^Q(-i)
+= \Phi_t^Q(-i)
 = e^{-t\psi^Q(-i)}.
 $$
 
@@ -621,8 +620,7 @@ The existence of an EMM allows calculation of the prices of European options $F(
 
 $$
 e^{-rt}F(S_t,t)
-=
-\mathbb{E}_t^Q\left[e^{-rT}G(S_T)\right],
+= \mathbb{E}_t^Q\left[e^{-rT}G(S_T)\right],
 \qquad t<T,
 $$
 
@@ -641,8 +639,7 @@ This is the martingale property of the discounted option price under $Q$:
 
 $$
 e^{-rt}F(S_t,t)
-=
-\mathbb{E}^Q\left[e^{-rT}F(S_T,T)\mid\mathcal{F}_t\right].
+= \mathbb{E}^Q\left[e^{-rT}F(S_T,T)\mid\mathcal{F}_t\right].
 $$
 
 At maturity the option price equals its payoff:
@@ -655,16 +652,14 @@ Therefore
 
 $$
 e^{-rt}F(S_t,t)
-=
-\mathbb{E}^Q\left[e^{-rT}G(S_T)\mid\mathcal{F}_t\right],
+= \mathbb{E}^Q\left[e^{-rT}G(S_T)\mid\mathcal{F}_t\right],
 $$
 
 or equivalently
 
 $$
 F(S_t,t)
-=
-\mathbb{E}^Q\left[e^{-r(T-t)}G(S_T)\mid\mathcal{F}_t\right].
+= \mathbb{E}^Q\left[e^{-r(T-t)}G(S_T)\mid\mathcal{F}_t\right].
 $$
 
 The option price today is the **discounted expected payoff under the risk-neutral measure $Q$**. This is the same idea as Black–Scholes pricing, but the distribution of $X_T$ is now a Lévy distribution rather than Brownian motion.
@@ -1124,7 +1119,7 @@ $$
 
 ---
 
-## 8. Quick Revision Questions
+## 8. In short these notes answers the following questions.
 
 ### Q1. What is the characteristic function of $X_t$?
 
@@ -1232,34 +1227,3 @@ $$
 Black–Scholes: continuous Gaussian paths, no jumps, complete market, unique EMM, closed-form pricing, local PDE.
 
 Lévy: jumps possible, non-Gaussian/heavy-tailed/skewed returns, usually incomplete, many EMMs, Fourier/Monte Carlo/PIDE pricing, imperfect hedging.
-
----
-
-## 9. Notation Summary
-
-| Symbol | Meaning |
-|---|---|
-| $X_t$ | Lévy process (log-price under $Q$) |
-| $S_t=S_0e^{X_t}$ | Risky asset price |
-| $\Phi_t(\xi)$ | Characteristic function of $X_t$ |
-| $\psi(\xi)$ | Characteristic exponent, $\Phi_t=e^{-t\psi}$ |
-| $\sigma^2$ | Gaussian variance parameter |
-| $\mu$ | Drift parameter |
-| $\Pi(dx)$, $F(dx)$ | Lévy measure |
-| $\lambda$ | Poisson jump intensity (finite activity) |
-| $Y_i$ | Jump sizes |
-| $N_t$ | Poisson process |
-| $W_t$ | Brownian motion |
-| $r$ | Risk-free interest rate |
-| $P$ | Physical measure |
-| $Q$ | Equivalent martingale / risk-neutral measure |
-| $P\sim Q$ | Equivalent measures |
-| $Z=dQ/dP$ | Radon–Nikodym derivative |
-| $\mathcal{F}_t$ | Information available at time $t$ |
-| $F(S_t,t)$, $f(x,t)$ | Option price |
-| $G(S_T)$, $g(x)$ | Payoff at maturity |
-| $K$ | Strike price |
-| $T$ | Maturity |
-| $\Lambda_\pm$ | Kou jump tail rates |
-| $c_\pm$ | Kou jump intensities, $c_-=(1-p)\lambda$, $c_+=p\lambda$ |
-| $p$ | Probability of a positive jump in the Kou model |
