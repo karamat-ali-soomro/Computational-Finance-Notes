@@ -67,9 +67,9 @@ int main()
         for (t = 0; t < N; t++)
         {
             LET(X, k) = GET(X, k) + sigma * sqrt(dt) * pnl_rng_normal(rng) + gam0 * dt; 
+        }////end sampling
        //check if the barrier is crossed
         if (GET(X, k) > h) { cross = cross + 1; }
-        }////end sampling
     }
     //estimate the risk prob
     w = (double)cross / M;
