@@ -25,7 +25,7 @@ iVaR = 0.0         # iVaR(X)
 w = 0.0            # loss level hitting risk
 
 # Random number generator
-rng = np.random.Generator(np.random.MT19937(0))
+rng = np.random.default_rng(seed=1)
 
 # Vectors of samples
 X = np.zeros(M)
